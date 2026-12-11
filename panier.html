@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Panier | FormaDev</title>
+  <meta name="description" content="Votre panier de formations FormaDev.">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/panier.css">
+</head>
+<body>
+  <a class="skip-link" href="#contenu">Aller au contenu</a>
+  <header class="header">
+    <div class="container header__inner">
+      <a class="brand" href="index.html"><img src="assets/logo.svg" alt="FormaDev, accueil" width="110" height="28"></a>
+      <nav class="nav" id="menu" aria-label="Navigation principale">
+        <ul>
+          <li><a href="index.html#formations">Formations</a></li>
+          <li><a href="index.html#methode">Méthode</a></li>
+          <li><a href="#" data-todo="a-propos.html">À propos</a></li>
+          <li><a href="#" data-todo="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+      <div class="header__actions">
+        <a class="btn btn--plain btn--sm login" href="#" data-todo="connexion.html">Connexion</a>
+        <a class="btn btn--sm" href="panier.html" aria-current="page">Panier <span class="cart-count" data-cart-count data-testid="compteur-panier">0</span></a>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu"><img src="assets/icons/menu.svg" alt="" width="24" height="24"><span class="sr-only">Menu</span></button>
+      </div>
+    </div>
+  </header>
+
+  <main id="contenu" class="container cart">
+    <nav class="breadcrumb" aria-label="Fil d'Ariane">
+      <ol><li><a href="index.html">Accueil</a></li><li aria-current="page">Panier</li></ol>
+    </nav>
+
+    <div class="cart__head">
+      <h1>Mon panier</h1>
+      <p class="cart__sub" id="cart-sub"></p>
+    </div>
+
+    <div class="cart__layout" id="cart-layout" hidden>
+      <ul class="cart__list" id="cart-list" data-testid="liste-panier"></ul>
+
+      <aside class="cart__summary" aria-label="Récapitulatif de la commande">
+        <h2>Récapitulatif</h2>
+        <dl class="cart__lines">
+          <div><dt>Formations</dt><dd id="sum-count">0</dd></div>
+          <div class="cart__total"><dt>Total</dt><dd id="sum-total" data-testid="total-panier">0 €</dd></div>
+        </dl>
+        <small>Prix fictifs, toutes taxes comprises.</small>
+        <button class="btn btn--lg btn--block" type="button" id="checkout">Valider la commande</button>
+        <a class="btn btn--plain btn--block" href="index.html#formations">Continuer mes achats</a>
+        <button class="cart__clear" type="button" id="clear">Vider le panier</button>
+        <p class="cart__note" id="cart-note" role="status"></p>
+      </aside>
+    </div>
+
+    <div class="empty section" id="cart-empty" hidden>
+      <h2>Votre panier est vide</h2>
+      <p>Ajoutez une formation depuis le catalogue pour la retrouver ici.</p>
+      <a class="btn" href="index.html#formations">Voir les formations</a>
+    </div>
+  </main>
+
+  <footer class="footer on-dark">
+    <div class="container">
+      <div class="footer__grid">
+        <div><img src="assets/logo.svg" alt="FormaDev" width="141" height="36"><p>Des formations au développement, tournées vers la pratique.</p></div>
+        <nav aria-label="Catalogue"><h2>Catalogue</h2><ul><li><a href="index.html#formations">Toutes les formations</a></li><li><a href="formation.html?id=javascript-moderne">JavaScript moderne</a></li><li><a href="formation.html?id=git-github">Git et GitHub</a></li></ul></nav>
+        <nav aria-label="Aide"><h2>Aide</h2><ul><li><a href="#" data-todo="faq.html">FAQ</a></li><li><a href="#" data-todo="contact.html">Contact</a></li><li><a href="#" data-todo="connexion.html">Mon compte</a></li></ul></nav>
+        <nav aria-label="Informations légales"><h2>Légal</h2><ul><li><a href="#" data-todo="mentions-legales.html">Mentions légales</a></li><li><a href="#" data-todo="cgv.html">Conditions de vente</a></li><li><a href="#" data-todo="accessibilite.html">Accessibilité</a></li></ul></nav>
+      </div>
+      <p class="footer__legal">&copy; 2026 Formadev. Site fictif à but pédagogique : aucune formation n'est réellement vendue.</p>
+    </div>
+  </footer>
+  <div class="toast" role="status" aria-live="polite"></div>
+  <script src="js/data.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/panier.js"></script>
+</body>
+</html>

@@ -1,0 +1,42 @@
+/* Page panier — complète styles.css (charte FormaDev : tokens Figma) */
+.cart{
+  --c-ink:var(--ink,#120e0d); --c-paper:var(--paper,#fffbf6); --c-border:var(--border,#e3dad3);
+  --c-grey:var(--grey,#6b6b63); --c-deep:#425ed6; --c-primary:#41bad5; --c-light:#d6f5ec;
+}
+.cart__head{padding:8px 0 24px}
+.cart__head h1{margin:0 0 6px;font-family:"Bricolage Grotesque",inherit;font-weight:800;font-size:clamp(32px,5vw,40px);line-height:1.05}
+.cart__sub{margin:0;color:var(--c-grey)}
+.cart__layout{display:grid;gap:32px;align-items:start;padding-bottom:64px}
+@media (min-width:900px){.cart__layout{grid-template-columns:1fr 360px}}
+.cart__layout[hidden],.cart .empty[hidden]{display:none}
+
+.cart__list{list-style:none;margin:0;padding:0;display:grid;gap:16px}
+.cart__item{display:grid;grid-template-columns:auto 1fr;gap:8px 20px;padding:20px;border:1px solid var(--c-border);border-radius:28px;background:#fff}
+@media (min-width:640px){.cart__item{grid-template-columns:auto 1fr auto}}
+.cart__thumb{width:64px;height:64px;border-radius:20px;background:var(--c-light);display:grid;place-content:center;font:800 22px/1 "Bricolage Grotesque",inherit;color:var(--c-ink)}
+.cart__body{min-width:0}
+.cart__body h2{margin:6px 0 4px;font:700 20px/1.2 "Bricolage Grotesque",inherit}
+.cart__body h2 a{color:inherit;text-decoration:none}
+.cart__body h2 a:hover{color:var(--c-deep)}
+.cart__body p{margin:0;font-size:14px;color:var(--c-grey)}
+.cart__meta{display:flex;flex-wrap:wrap;gap:8px}
+.cart__side{grid-column:1 / -1;display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:12px;border-top:1px solid var(--c-border)}
+@media (min-width:640px){.cart__side{grid-column:auto;flex-direction:column;align-items:flex-end;justify-content:space-between;border-top:0;padding-top:0}}
+.cart__price{font:700 20px/1 "Bricolage Grotesque",inherit;white-space:nowrap}
+
+.cart__summary{padding:24px;border:1px solid var(--c-border);border-radius:28px;background:#fff;display:grid;gap:14px}
+@media (min-width:900px){.cart__summary{position:sticky;top:96px}}
+.cart__summary h2{margin:0;font:700 24px/1.1 "Bricolage Grotesque",inherit}
+.cart__lines{margin:0;display:grid;gap:10px}
+.cart__lines div{display:flex;justify-content:space-between;gap:12px}
+.cart__lines dt{color:var(--c-grey)}
+.cart__lines dd{margin:0;font-weight:600}
+.cart__total{padding-top:14px;border-top:1px solid var(--c-border)}
+.cart__total dt{color:var(--c-ink)!important;font-weight:600}
+.cart__total dd{font:800 28px/1 "Bricolage Grotesque",inherit}
+.cart__summary small{color:var(--c-grey)}
+.cart__clear{justify-self:center;background:none;border:0;padding:8px;font:inherit;font-size:14px;color:var(--c-grey);text-decoration:underline;cursor:pointer}
+.cart__clear:hover{color:var(--c-deep)}
+.cart__note{margin:0;font-size:14px;text-align:center;min-height:1.5em}
+.cart .btn--block{width:100%;justify-content:center}
+.cart .btn:focus-visible,.cart__clear:focus-visible{outline:3px solid #a0d8e4;outline-offset:2px}
